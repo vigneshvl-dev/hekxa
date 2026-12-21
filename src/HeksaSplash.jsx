@@ -6,13 +6,14 @@ html,body{margin:0;background:#000}
 .hk-leave{animation:hk-out .5s ease-in 3s forwards}
 .hk-logo{position:relative;width:min(78vw,480px);aspect-ratio:806/240}
 .hk-logo svg{position:absolute;display:block}
-.hk-word{position:absolute;inset:0;animation:hk-in 1.2s cubic-bezier(.16,1,.3,1) both}
-.hk-green{clip-path:inset(0 50%);animation:hk-open .5s ease-out 1.2s forwards,hk-bounce .7s ease-in-out 1.7s}
+.hk-word{position:absolute;inset:0;will-change:transform,opacity;animation:hk-in 1.2s cubic-bezier(.16,1,.3,1) both}
+.hk-green{transform-origin:50% 0;will-change:transform;animation:hk-bounce .7s cubic-bezier(.34,1.56,.64,1) 1.75s both}
+.hk-green-rect{transform-box:view-box;transform-origin:0 50%;will-change:transform;animation:hk-open .55s cubic-bezier(.22,1,.36,1) 1.2s both}
 @keyframes hk-in{from{opacity:0;transform:scale(.05)}to{opacity:1;transform:scale(1)}}
-@keyframes hk-open{to{clip-path:inset(0)}}
-@keyframes hk-bounce{35%{transform:translateY(30%) scaleY(1.25)}65%{transform:translateY(-10%) scaleY(.92)}}
+@keyframes hk-open{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes hk-bounce{0%{transform:translateY(0) scaleY(1)}35%{transform:translateY(28%) scaleY(1.22)}68%{transform:translateY(-10%) scaleY(.92)}100%{transform:translateY(0) scaleY(1)}}
 @keyframes hk-out{to{opacity:0;visibility:hidden}}
-@media (prefers-reduced-motion:reduce){.hk-word,.hk-green{animation:none;clip-path:none}}
+@media (prefers-reduced-motion:reduce){.hk-word,.hk-green,.hk-green-rect{animation:none;opacity:1;transform:none}}
 `;
 
 export default function HeksaSplash({ onDone }) {
@@ -52,7 +53,12 @@ export default function HeksaSplash({ onDone }) {
           </svg>
         </div>
         <svg className="hk-green" style={{ left: "0.124%", top: "74.167%", width: "25.682%" }} viewBox="0 0 207 60">
-          <path fill="#08f008" fillRule="evenodd" d="M101.0 59.9C100.9 59.8 97.8 59.6 94.0 59.4C82.4 58.7 76.6 58.0 67.2 56.1C55.9 53.9 52.1 52.8 45.7 50.2C43.4 49.3 40.8 48.3 40.0 48.0C30.8 44.5 22.2 40.4 15.5 36.3C8.0 31.8 1.4 27.4 1.2 26.7C0.9 26.1 2.5 23.7 5.2 20.6C6.3 19.4 8.1 17.3 9.2 16.0C10.3 14.6 12.8 11.9 14.7 9.8C16.7 7.8 19.1 5.1 20.1 3.7C21.2 2.4 22.3 1.0 22.8 0.7C23.5 0.1 23.6 0.1 25.7 1.5C29.1 3.7 41.0 9.9 45.7 11.8C48.0 12.8 51.8 14.2 54.1 14.9C56.3 15.5 59.8 16.6 61.8 17.4C67.8 19.4 69.8 19.9 83.0 21.9C89.7 22.9 91.8 23.1 97.8 23.2C110.8 23.3 122.7 22.6 129.8 21.0C131.5 20.7 134.3 20.1 136.2 19.7C142.9 18.3 145.6 17.6 149.3 16.3C151.4 15.6 153.3 15.0 153.6 15.0C154.4 15.0 163.4 11.4 167.5 9.4C173.5 6.5 179.1 3.5 181.9 1.6C183.3 0.7 184.6 0.0 184.8 0.0C185.0 0.0 186.9 2.2 189.1 4.9C191.2 7.6 193.4 10.3 193.9 10.8C194.4 11.4 196.2 13.5 197.9 15.5C199.7 17.5 202.2 20.3 203.5 21.7C205.9 24.2 206.4 25.2 205.7 26.2C205.5 26.5 197.1 32.2 193.2 34.6C190.4 36.3 185.9 38.7 183.8 39.6C182.7 40.0 179.7 41.4 177.1 42.7C174.6 43.9 171.9 45.1 171.1 45.3C170.4 45.6 168.0 46.5 165.7 47.5C161.4 49.3 155.2 51.5 151.3 52.5C150.1 52.8 147.8 53.5 146.2 54.0C141.6 55.4 141.1 55.5 132.8 56.8C121.0 58.7 118.7 58.9 111.3 59.3C107.6 59.6 103.7 59.8 102.8 59.9C101.9 60.0 101.1 60.0 101.0 59.9Z" />
+          <defs>
+            <clipPath id="hk-green-clip">
+              <rect className="hk-green-rect" x="0" y="0" width="207" height="60" />
+            </clipPath>
+          </defs>
+          <path clipPath="url(#hk-green-clip)" fill="#08f008" fillRule="evenodd" d="M101.0 59.9C100.9 59.8 97.8 59.6 94.0 59.4C82.4 58.7 76.6 58.0 67.2 56.1C55.9 53.9 52.1 52.8 45.7 50.2C43.4 49.3 40.8 48.3 40.0 48.0C30.8 44.5 22.2 40.4 15.5 36.3C8.0 31.8 1.4 27.4 1.2 26.7C0.9 26.1 2.5 23.7 5.2 20.6C6.3 19.4 8.1 17.3 9.2 16.0C10.3 14.6 12.8 11.9 14.7 9.8C16.7 7.8 19.1 5.1 20.1 3.7C21.2 2.4 22.3 1.0 22.8 0.7C23.5 0.1 23.6 0.1 25.7 1.5C29.1 3.7 41.0 9.9 45.7 11.8C48.0 12.8 51.8 14.2 54.1 14.9C56.3 15.5 59.8 16.6 61.8 17.4C67.8 19.4 69.8 19.9 83.0 21.9C89.7 22.9 91.8 23.1 97.8 23.2C110.8 23.3 122.7 22.6 129.8 21.0C131.5 20.7 134.3 20.1 136.2 19.7C142.9 18.3 145.6 17.6 149.3 16.3C151.4 15.6 153.3 15.0 153.6 15.0C154.4 15.0 163.4 11.4 167.5 9.4C173.5 6.5 179.1 3.5 181.9 1.6C183.3 0.7 184.6 0.0 184.8 0.0C185.0 0.0 186.9 2.2 189.1 4.9C191.2 7.6 193.4 10.3 193.9 10.8C194.4 11.4 196.2 13.5 197.9 15.5C199.7 17.5 202.2 20.3 203.5 21.7C205.9 24.2 206.4 25.2 205.7 26.2C205.5 26.5 197.1 32.2 193.2 34.6C190.4 36.3 185.9 38.7 183.8 39.6C182.7 40.0 179.7 41.4 177.1 42.7C174.6 43.9 171.9 45.1 171.1 45.3C170.4 45.6 168.0 46.5 165.7 47.5C161.4 49.3 155.2 51.5 151.3 52.5C150.1 52.8 147.8 53.5 146.2 54.0C141.6 55.4 141.1 55.5 132.8 56.8C121.0 58.7 118.7 58.9 111.3 59.3C107.6 59.6 103.7 59.8 102.8 59.9C101.9 60.0 101.1 60.0 101.0 59.9Z" />
         </svg>
       </div>
     </div>
