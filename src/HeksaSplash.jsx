@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 
 const CSS = `
-html,body{margin:0;background:#000}
-.hk-splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse 150% 100% at 50% 100%,#000 16%,#00030f 25%,#001646 39%,#00327f 48%,#0752bb 58%,#2a7ede 70%,#64aaf5 82%,#b9e2ff 100%) #000;overflow:hidden}
+html,body{margin:0;background:#1c3f8f}
+.hk-splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#1c3f8f 0%,#234fbd 20%,#2b63ee 43%,#3a72f2 55%,#6b9af5 70%,#a9c3f8 85%,#e0eafd 100%);overflow:hidden}
 .hk-leave{animation:hk-out .5s ease-in 3s forwards}
 .hk-logo{position:relative;width:min(78vw,480px);aspect-ratio:806/240}
 .hk-logo svg{position:absolute;display:block}
