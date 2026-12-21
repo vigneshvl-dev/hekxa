@@ -99,6 +99,23 @@
         animation: none;
       }
     }
+
+    /* wider screens: preview mobile inside the screen */
+    @media (min-width: 600px) {
+      body {
+        background: #1c1c1c;
+      }
+      #splash {
+        inset: auto;
+        left: 50%;
+        top: 50%;
+        height: min(92vh, 844px);
+        aspect-ratio: 390 / 844;
+        translate: -50% -50%;
+        border-radius: 44px;
+        border: 8px solid #333;
+      }
+    }
   </style>
 </head>
 <body>
@@ -117,7 +134,10 @@
   </div>
   <script>
     const splash = document.getElementById('splash');
-    setTimeout(() => splash.classList.add('out'), 3200);
+    splash.onclick = () => {
+      const logo = document.getElementById('logo');
+      logo.replaceWith(logo.cloneNode(true));
+    };
   </script>
 </body>
 </html>
