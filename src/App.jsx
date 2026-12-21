@@ -1,17 +1,19 @@
-import { useState } from 'react';
-import HeksaSplash from './HeksaSplash';
+import { useState } from "react";
+import HeksaSplash from "./HeksaSplash";
+import HeksaOnboarding from "./HeksaOnboarding";
 
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
 
+  if (showSplash) {
+    return <HeksaSplash onDone={() => setShowSplash(false)} />;
+  }
+
   return (
-    <div style={{ minHeight: '100vh', background: '#000', color: '#fff' }}>
-      {showSplash && <HeksaSplash onDone={() => setShowSplash(false)} />}
-      {!showSplash && (
-        <main style={{ padding: '24px' }}>
-          <h1>heksa app</h1>
-        </main>
-      )}
-    </div>
+    <HeksaOnboarding
+      onStart={() => {
+        console.log("Get Started clicked");
+      }}
+    />
   );
 }
