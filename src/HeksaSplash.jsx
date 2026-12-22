@@ -1,10 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const CSS = `
 html,body{margin:0;background:#1c3f8f}
-.hk-splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#1c3f8f 0%,#234fbd 20%,#2b63ee 43%,#3a72f2 55%,#6b9af5 70%,#a9c3f8 85%,#e0eafd 100%);overflow:hidden}
+.hk-splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hk-bg{position:absolute;inset:0;background:linear-gradient(180deg,#1c3f8f 0%,#234fbd 20%,#2b63ee 43%,#3a72f2 55%,#6b9af5 70%,#a9c3f8 85%,#e0eafd 100%);transition:opacity 1s ease-in-out;pointer-events:none}
+.hk-leaving{pointer-events:none}
+.hk-leaving .hk-bg{opacity:0}
 .hk-leave{animation:hk-out .5s ease-in 3s forwards}
-.hk-logo{position:relative;width:min(78vw,480px);aspect-ratio:806/240}
+.hk-logo{position:relative;z-index:1;width:min(78vw,480px);aspect-ratio:806/240;will-change:transform}
 .hk-logo svg{position:absolute;display:block}
 .hk-word{position:absolute;inset:0;will-change:transform,opacity;animation:hk-in 1.2s cubic-bezier(.16,1,.3,1) both}
 .hk-green{transform-origin:50% 0;will-change:transform;animation:hk-bounce .7s cubic-bezier(.34,1.56,.64,1) 1.75s both}
@@ -16,25 +19,73 @@ html,body{margin:0;background:#1c3f8f}
 @media (prefers-reduced-motion:reduce){.hk-word,.hk-green,.hk-green-rect{animation:none;opacity:1;transform:none}}
 `;
 
-export default function HeksaSplash({ onDone }) {
+export default function HeksaSplash({ onDone, targetSelector = ".ob-logo" }) {
   const [done, setDone] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const [fallbackLeave, setFallbackLeave] = useState(false);
+  const [glideStyle, setGlideStyle] = useState({});
+  const logoRef = useRef(null);
 
   useEffect(() => {
-    if (!onDone) return; // no onDone: stay on the black screen
-    const timer = setTimeout(() => setDone(true), 3500);
-    return () => clearTimeout(timer);
-  }, []);
+    if (!onDone) return; // no onDone: stay on the splash screen
+
+    const target = targetSelector ? document.querySelector(targetSelector) : null;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!target) {
+      setFallbackLeave(true);
+      const timer = setTimeout(() => setDone(true), 3500);
+      return () => clearTimeout(timer);
+    }
+
+    target.style.opacity = "0";
+    let hideTimer;
+    const glideTimer = setTimeout(() => {
+      const logo = logoRef.current;
+      if (logo && !reduced) {
+        const from = logo.getBoundingClientRect();
+        const to = target.getBoundingClientRect();
+        const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+        const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+        const scale = to.width / from.width;
+        setGlideStyle({
+          transition: "transform 1.15s cubic-bezier(0.22, 1, 0.36, 1)",
+          transform: `translate3d(${dx}px, ${dy}px, 0) scale(${scale})`,
+        });
+      }
+      setLeaving(true);
+      hideTimer = setTimeout(() => {
+        target.style.opacity = "";
+        setDone(true);
+      }, reduced ? 300 : 1150);
+    }, reduced ? 900 : 2650);
+
+    return () => {
+      clearTimeout(glideTimer);
+      clearTimeout(hideTimer);
+      target.style.opacity = "";
+    };
+  }, [onDone, targetSelector]);
 
   useEffect(() => {
     if (done) onDone?.();
-  }, [done]);
+  }, [done, onDone]);
 
   if (done) return null;
 
+  const rootClass = !onDone
+    ? "hk-splash"
+    : leaving
+      ? "hk-splash hk-leaving"
+      : fallbackLeave
+        ? "hk-splash hk-leave"
+        : "hk-splash";
+
   return (
-    <div className={onDone ? "hk-splash hk-leave" : "hk-splash"} role="img" aria-label="heksa">
+    <div className={rootClass} role="img" aria-label="heksa">
       <style>{CSS}</style>
-      <div className="hk-logo">
+      <div className="hk-bg" />
+      <div className="hk-logo" ref={logoRef} style={glideStyle}>
         <div className="hk-word">
           <svg style={{ left: "3.102%", top: "1.250%", width: "19.975%" }} viewBox="0 0 161 174">
             <path fill="#fff" fillRule="evenodd" d="M39.2 172.0C30.9 169.6 25.5 167.6 18.7 164.3C11.9 161.0 2.2 155.4 1.4 154.4C1.1 154.0 1.0 138.2 1.0 77.8C1.0 10.3 1.1 1.7 1.5 1.2C1.9 0.8 4.6 0.7 23.3 0.8C39.5 0.9 44.8 1.0 45.2 1.3C45.6 1.7 45.7 5.6 45.7 30.1C45.7 45.7 45.8 59.3 45.9 60.3C46.0 61.3 46.3 62.1 46.6 62.2C46.8 62.3 48.6 61.4 50.6 60.1C58.0 55.2 65.3 52.2 75.2 50.0C80.8 48.7 87.6 48.4 95.8 49.0C103.1 49.5 106.0 50.1 115.0 53.1C128.0 57.3 141.6 68.5 148.9 81.2C150.7 84.2 153.6 90.1 154.0 91.3C154.2 91.8 154.8 93.6 155.5 95.5C156.1 97.3 156.7 99.4 156.9 100.3C157.0 101.1 157.3 102.3 157.6 102.9C157.8 103.6 158.3 106.3 158.7 108.9C159.3 113.3 159.4 116.0 159.6 133.8C159.7 150.2 159.7 153.8 159.3 154.2C157.8 156.1 144.6 163.5 136.9 166.8C133.2 168.4 125.9 170.9 121.3 172.2C118.8 172.9 118.5 172.9 118.0 172.5C117.6 172.0 117.5 168.6 117.4 145.9C117.3 117.0 117.2 116.2 115.0 109.4C113.8 105.6 113.2 104.4 110.4 100.3C104.5 91.2 93.4 85.7 81.1 85.7C73.8 85.7 66.9 87.7 61.2 91.5C58.1 93.6 52.3 99.5 50.8 102.1C48.9 105.6 47.4 109.6 46.8 112.7C45.4 120.2 45.4 121.7 45.3 147.4C45.3 169.6 45.3 172.3 44.8 172.8C44.1 173.5 44.2 173.5 39.2 172.0Z" />

@@ -35,22 +35,34 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(180deg, #1c3f8f 0%, #234fbd 20%, #2b63ee 43%, #3a72f2 55%, #6b9af5 70%, #a9c3f8 85%, #e0eafd 100%);
       overflow: hidden;
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
     }
 
-    .hk-leave {
-      animation: hk-out .5s ease-in forwards;
+    .hk-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #1c3f8f 0%, #234fbd 20%, #2b63ee 43%, #3a72f2 55%, #6b9af5 70%, #a9c3f8 85%, #e0eafd 100%);
+      transition: opacity 1s ease-in-out;
+      pointer-events: none;
+    }
+
+    .hk-splash.hk-leaving .hk-bg {
+      opacity: 0;
+    }
+
+    .hk-splash.hk-leaving {
       pointer-events: none;
     }
 
     .hk-logo {
       position: relative;
+      z-index: 1;
       width: min(78vw, 480px);
       aspect-ratio: 806 / 240;
+      will-change: transform;
     }
 
     .hk-logo svg {
@@ -150,10 +162,31 @@
       display: block;
       width: 100%;
       height: auto;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .85s ease-out .25s, transform .95s cubic-bezier(.22, 1, .36, 1) .25s;
     }
 
     .ob-bottom {
       padding: 12px 20px calc(env(safe-area-inset-bottom) + 16px);
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .85s ease-out .35s, transform .95s cubic-bezier(.22, 1, .36, 1) .35s;
+    }
+
+    .ob.ob-ready .ob-art,
+    .ob.ob-ready .ob-bottom {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ob-art,
+      .ob-bottom {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
     }
 
     .ob h1 {
@@ -219,6 +252,7 @@
 <body>
   <div id="phone">
     <div class="hk-splash" id="splash" role="img" aria-label="heksa">
+      <div class="hk-bg"></div>
       <div class="hk-logo" id="logo">
         <div class="hk-word">
           <svg style="left:3.102%;top:1.250%;width:19.975%" viewBox="0 0 161 174">
@@ -282,19 +316,52 @@
 
   <script>
     const splash = document.getElementById("splash");
+    const onboarding = document.getElementById("onboarding");
     const replayLogo = document.getElementById("replay");
-    let leaveTimer, hideTimer;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let glideTimer, hideTimer;
 
     function playSplash() {
-      clearTimeout(leaveTimer);
+      clearTimeout(glideTimer);
       clearTimeout(hideTimer);
       document.getElementById("phone").scrollTop = 0;
+
+      onboarding.classList.remove("ob-ready");
+      replayLogo.style.opacity = "0";
+
       splash.style.display = "flex";
-      splash.classList.remove("hk-leave");
-      const logo = document.getElementById("logo");
-      logo.replaceWith(logo.cloneNode(true));
-      leaveTimer = setTimeout(() => splash.classList.add("hk-leave"), 3000);
-      hideTimer = setTimeout(() => { splash.style.display = "none"; }, 3500);
+      splash.classList.remove("hk-leaving");
+
+      const oldLogo = document.getElementById("logo");
+      const freshLogo = oldLogo.cloneNode(true);
+      freshLogo.style.transition = "";
+      freshLogo.style.transform = "";
+      oldLogo.replaceWith(freshLogo);
+
+      const startDelay = reducedMotion ? 900 : 2650;
+      const glideDuration = reducedMotion ? 300 : 1150;
+
+      glideTimer = setTimeout(() => {
+        const logo = document.getElementById("logo");
+        const from = logo.getBoundingClientRect();
+        const to = replayLogo.getBoundingClientRect();
+        const dx = (to.left + to.width / 2) - (from.left + from.width / 2);
+        const dy = (to.top + to.height / 2) - (from.top + from.height / 2);
+        const scale = to.width / from.width;
+
+        splash.classList.add("hk-leaving");
+        onboarding.classList.add("ob-ready");
+
+        if (!reducedMotion) {
+          logo.style.transition = "transform 1.15s cubic-bezier(0.22, 1, 0.36, 1)";
+          logo.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${scale})`;
+        }
+
+        hideTimer = setTimeout(() => {
+          replayLogo.style.opacity = "1";
+          splash.style.display = "none";
+        }, glideDuration);
+      }, startDelay);
     }
 
     playSplash();

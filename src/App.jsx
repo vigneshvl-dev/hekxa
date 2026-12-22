@@ -5,15 +5,14 @@ import HeksaOnboarding from "./HeksaOnboarding";
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
 
-  if (showSplash) {
-    return <HeksaSplash onDone={() => setShowSplash(false)} />;
-  }
-
   return (
-    <HeksaOnboarding
-      onStart={() => {
-        console.log("Get Started clicked");
-      }}
-    />
+    <>
+      <HeksaOnboarding
+        onStart={() => {
+          console.log("Get Started clicked");
+        }}
+      />
+      {showSplash && <HeksaSplash onDone={() => setShowSplash(false)} />}
+    </>
   );
 }
