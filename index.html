@@ -125,7 +125,7 @@
     /* Showcase Page */
     .sc {
       height: 100%;
-      max-width: 440px;
+      max-width: 430px;
       margin: 0 auto;
       box-sizing: border-box;
       position: relative;
@@ -133,11 +133,11 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: calc(env(safe-area-inset-top) + 20px) 24px calc(env(safe-area-inset-bottom) + 10px);
-      color: #fff;
+      padding: max(20px, env(safe-area-inset-top)) 24px max(20px, env(safe-area-inset-bottom));
+      color: #172047;
       text-align: center;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(180deg, #34488d 1%, #3c55b2 20%, #4563d4 38%, #5474e0 55%, #7a97e7 70%, #aabdee 85%, #d3ddf6 98%);
+      font-family: "Kumbh Sans", system-ui, sans-serif;
+      background: linear-gradient(#28428a 0%, #3e65e6 44%, #4871e9 55%, #e1e9fc 100%);
     }
 
     .sc[hidden],
@@ -155,21 +155,40 @@
       width: 112px;
       aspect-ratio: 806 / 240;
       cursor: pointer;
+      background: url("./assets/hekxa-logo.webp") center / contain no-repeat;
     }
 
     .sc-logo svg {
-      position: absolute;
-      display: block;
+      display: none;
     }
 
     .sc-cards {
+      position: relative;
       flex: 1;
-      min-height: 0;
       align-self: stretch;
+      width: 100%;
+      min-height: 240px;
+      margin: 16px 0;
     }
 
     #sc-stage {
-      visibility: hidden;
+      display: none;
+    }
+
+    .sc-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 0;
+      transform: translateY(18px) scale(.96);
+      transition: opacity .85s ease-out .25s, transform .95s cubic-bezier(.22, 1, .36, 1) .25s;
+    }
+
+    .sc.sc-ready .sc-art {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
 
     .sc-card {
@@ -255,22 +274,16 @@
     }
 
     .sc h1 {
-      font-family: "Kumbh Sans", sans-serif;
-      font-weight: 600;
-      color: #0f1a45;
-      margin: 8px 0 12px;
-      font-size: clamp(22px, 6.6vw, 27px);
+      margin: 0;
+      font-weight: 700;
+      font-size: clamp(22px, 6.3vw, 25px);
       line-height: 1.25;
-      letter-spacing: -0.015em;
     }
 
     .sc p {
-      font-family: "Kumbh Sans", sans-serif;
-      font-weight: 400;
-      margin: 0 0 28px;
-      color: #0f1a45;
+      margin: 16px 0 28px;
       font-size: 15px;
-      line-height: 1.45;
+      line-height: 1.4;
     }
 
     .sc button {
@@ -281,17 +294,16 @@
       border: 0;
       background: #000;
       color: #fff;
-      font-family: inherit;
-      font-size: 17px;
-      font-weight: 600;
+      font: 700 17px "Kumbh Sans", system-ui, sans-serif;
       cursor: pointer;
     }
 
     .sc .sc-skip {
-      height: 44px;
-      margin-top: 6px;
+      height: auto;
+      padding: 16px;
+      border-radius: 0;
       background: none;
-      color: #0f1a45;
+      color: #172047;
     }
 
     .sc-card,
@@ -330,6 +342,12 @@
       .sc.sc-ready .sc-conn {
         opacity: 1;
         animation: none;
+      }
+
+      .sc-art {
+        opacity: 1;
+        transform: none;
+        transition: none;
       }
 
       .sc-pulse {
@@ -463,7 +481,7 @@
         width: 78%;
       }
       .sc h1 {
-        font-size: 26px;
+        font-size: 24px;
       }
     }
   </style>
@@ -501,7 +519,7 @@
       </div>
     </div>
 
-    <main class="sc" id="showcase">
+    <main class="sc" id="showcase" hidden>
       <div class="sc-logo" id="sc-logo" role="img" aria-label="heksa" title="Tap to replay splash">
         <svg style="left:3.102%;top:1.250%;width:19.975%" viewBox="0 0 161 174">
           <path fill="#fff" fill-rule="evenodd" d="M39.2 172.0C30.9 169.6 25.5 167.6 18.7 164.3C11.9 161.0 2.2 155.4 1.4 154.4C1.1 154.0 1.0 138.2 1.0 77.8C1.0 10.3 1.1 1.7 1.5 1.2C1.9 0.8 4.6 0.7 23.3 0.8C39.5 0.9 44.8 1.0 45.2 1.3C45.6 1.7 45.7 5.6 45.7 30.1C45.7 45.7 45.8 59.3 45.9 60.3C46.0 61.3 46.3 62.1 46.6 62.2C46.8 62.3 48.6 61.4 50.6 60.1C58.0 55.2 65.3 52.2 75.2 50.0C80.8 48.7 87.6 48.4 95.8 49.0C103.1 49.5 106.0 50.1 115.0 53.1C128.0 57.3 141.6 68.5 148.9 81.2C150.7 84.2 153.6 90.1 154.0 91.3C154.2 91.8 154.8 93.6 155.5 95.5C156.1 97.3 156.7 99.4 156.9 100.3C157.0 101.1 157.3 102.3 157.6 102.9C157.8 103.6 158.3 106.3 158.7 108.9C159.3 113.3 159.4 116.0 159.6 133.8C159.7 150.2 159.7 153.8 159.3 154.2C157.8 156.1 144.6 163.5 136.9 166.8C133.2 168.4 125.9 170.9 121.3 172.2C118.8 172.9 118.5 172.9 118.0 172.5C117.6 172.0 117.5 168.6 117.4 145.9C117.3 117.0 117.2 116.2 115.0 109.4C113.8 105.6 113.2 104.4 110.4 100.3C104.5 91.2 93.4 85.7 81.1 85.7C73.8 85.7 66.9 87.7 61.2 91.5C58.1 93.6 52.3 99.5 50.8 102.1C48.9 105.6 47.4 109.6 46.8 112.7C45.4 120.2 45.4 121.7 45.3 147.4C45.3 169.6 45.3 172.3 44.8 172.8C44.1 173.5 44.2 173.5 39.2 172.0Z" />
@@ -523,6 +541,7 @@
         </svg>
       </div>
       <div class="sc-cards">
+        <img class="sc-art" src="./assets/delivery-worker.webp" alt="Delivery worker leaning on a location pin">
         <div id="sc-stage" style="position:relative;height:100%">
           <div class="sc-card">
             <b>Worker<i>✓</i></b>
@@ -547,7 +566,7 @@
         </div>
       </div>
       <h1>Your journey to<br />good work starts here</h1>
-      <p>Find skilled people or get hired,<br />all in one place.</p>
+      <p>Find skilled workers or get hired,<br />all in one place.</p>
       <button type="button" id="sc-next">Next</button>
       <button type="button" class="sc-skip" id="sc-skip">Skip</button>
     </main>
@@ -589,72 +608,10 @@
     const splash = document.getElementById("splash");
     const showcase = document.getElementById("showcase");
     const showcaseLogo = document.getElementById("sc-logo");
-    const scStage = document.getElementById("sc-stage");
-    const scConn = document.getElementById("sc-conn");
     const onboarding = document.getElementById("onboarding");
     const replayLogo = document.getElementById("replay");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let glideTimer, hideTimer;
-
-    function updateConnection() {
-      const cards = scStage?.querySelectorAll(".sc-card");
-      if (!cards || cards.length < 2 || !scConn) return;
-      const [e1, e2] = cards;
-      if (!e1.offsetWidth || !e1.offsetHeight || !e2.offsetWidth || !e2.offsetHeight) return;
-
-      const box = (el, deg) => ({
-        cx: el.offsetLeft + el.offsetWidth / 2,
-        cy: el.offsetTop + el.offsetHeight / 2,
-        w: el.offsetWidth,
-        h: el.offsetHeight,
-        a: (deg * Math.PI) / 180,
-      });
-      const pt = (c, u, v) => {
-        const lx = (u - 0.5) * c.w;
-        const ly = (v - 0.5) * c.h;
-        const cos = Math.cos(c.a), sin = Math.sin(c.a);
-        return { x: c.cx + lx * cos - ly * sin, y: c.cy + lx * sin + ly * cos };
-      };
-      const norm = (a, nx, ny) => {
-        const cos = Math.cos(a), sin = Math.sin(a);
-        return { x: nx * cos - ny * sin, y: nx * sin + ny * cos };
-      };
-
-      const c1 = box(e1, -7), c2 = box(e2, 7);
-      const p1 = pt(c1, 1, 0.28), n1 = norm(c1.a, 1, 0);
-      const p2 = pt(c2, 0.52, 0), n2 = norm(c2.a, 0, -1);
-      const h1x = Math.max(36, Math.abs(p2.x - p1.x) * 0.62);
-      const h1y = Math.max(24, Math.abs(p2.y - p1.y) * 0.58);
-      const cp1 = { x: p1.x + n1.x * h1x, y: p1.y + n1.y * h1x };
-      const cp2 = { x: p2.x + n2.x * h1y, y: p2.y + n2.y * h1y };
-
-      const q1 = pt(c2, 0, 0.72), m1 = norm(c2.a, -1, 0);
-      const q2 = pt(c1, 0.48, 1), m2 = norm(c1.a, 0, 1);
-      const h2x = Math.max(36, Math.abs(q1.x - q2.x) * 0.62);
-      const h2y = Math.max(24, Math.abs(q1.y - q2.y) * 0.58);
-      const cq1 = { x: q1.x + m1.x * h2x, y: q1.y + m1.y * h2x };
-      const cq2 = { x: q2.x + m2.x * h2y, y: q2.y + m2.y * h2y };
-
-      const f = (n) => n.toFixed(1);
-      const d1 = `M${f(p1.x)},${f(p1.y)} C${f(cp1.x)},${f(cp1.y)} ${f(cp2.x)},${f(cp2.y)} ${f(p2.x)},${f(p2.y)}`;
-      const d2 = `M${f(q1.x)},${f(q1.y)} C${f(cq1.x)},${f(cq1.y)} ${f(cq2.x)},${f(cq2.y)} ${f(q2.x)},${f(q2.y)}`;
-
-      scConn.querySelectorAll('[data-arc="1"]').forEach((el) => el.setAttribute("d", d1));
-      scConn.querySelectorAll('[data-arc="2"]').forEach((el) => el.setAttribute("d", d2));
-      [p1, p2, q1, q2].forEach((p, i) => {
-        scConn.querySelectorAll(`[data-node="${i}"] circle`).forEach((circle) => {
-          circle.setAttribute("cx", f(p.x));
-          circle.setAttribute("cy", f(p.y));
-        });
-      });
-    }
-
-    if (typeof ResizeObserver !== "undefined" && scStage) {
-      const ro = new ResizeObserver(updateConnection);
-      ro.observe(scStage);
-      scStage.querySelectorAll(".sc-card").forEach((card) => ro.observe(card));
-    }
-    window.addEventListener("resize", updateConnection);
 
     function playSplash() {
       clearTimeout(glideTimer);
@@ -667,7 +624,6 @@
       showcase.hidden = false;
       showcase.classList.remove("sc-ready");
       void showcase.offsetWidth;
-      updateConnection();
       showcaseLogo.style.opacity = "0";
       replayLogo.style.opacity = "";
 
@@ -691,7 +647,7 @@
         const dy = (to.top + to.height / 2) - (from.top + from.height / 2);
         const scale = to.width / from.width;
 
-        phone.style.background = "#34488d";
+        phone.style.background = "#28428a";
         splash.classList.add("hk-leaving");
         showcase.classList.add("sc-ready");
 
