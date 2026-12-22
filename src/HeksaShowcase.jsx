@@ -27,17 +27,18 @@ html,body{margin:0;background:#34488d}
 .sc p{margin:0 0 28px;color:#0f1a45;font-size:15px;line-height:1.45}
 .sc button{width:100%;flex:none;height:58px;border-radius:18px;border:0;background:#1c3f8f;color:#fff;font-family:inherit;font-size:17px;font-weight:600;cursor:pointer}
 .sc .sc-skip{height:44px;margin-top:6px;background:none;color:#0f1a45}
-.sc-card{animation:sc-in .8s cubic-bezier(.16,1,.3,1) .2s both}
-.sc-card:nth-child(2){animation-delay:.45s}
-.sc h1,.sc p{animation:sc-up .6s ease-out .7s both}
+.sc-card,.sc h1,.sc p{opacity:0}
+.sc.sc-ready .sc-card{opacity:1;animation:sc-in .8s cubic-bezier(.16,1,.3,1) .2s both}
+.sc.sc-ready .sc-card:nth-child(2){animation-delay:.45s}
+.sc.sc-ready h1,.sc.sc-ready p{opacity:1;animation:sc-up .6s ease-out .7s both}
 @keyframes sc-in{from{opacity:0;scale:.3}}
 @keyframes sc-up{from{opacity:0;translate:0 16px}}
-@media (prefers-reduced-motion:reduce){.sc-card,.sc h1,.sc p{animation:none}}
+@media (prefers-reduced-motion:reduce){.sc-card,.sc h1,.sc p{opacity:1;animation:none}}
 `;
 
-export default function HeksaShowcase({ onNext, onSkip }) {
+export default function HeksaShowcase({ onNext, onSkip, ready = true }) {
   return (
-    <main className="sc">
+    <main className={ready ? "sc sc-ready" : "sc"}>
       <style>{CSS}</style>
       <div className="sc-logo" role="img" aria-label="heksa">
         <svg style={{ left: "3.102%", top: "1.250%", width: "19.975%" }} viewBox="0 0 161 174">
