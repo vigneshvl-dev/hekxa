@@ -19,21 +19,27 @@ html,body{margin:0;background:#1c3f8f}
 @media (prefers-reduced-motion:reduce){.hk-word,.hk-green,.hk-green-rect{animation:none;opacity:1;transform:none}}
 `;
 
-export default function HeksaSplash({ onDone, targetSelector = ".ob-logo" }) {
+export default function HeksaSplash({ onDone, onLeave, targetSelector = ".sc-logo, .ob-logo" }) {
   const [done, setDone] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const [fallbackLeave, setFallbackLeave] = useState(false);
   const [glideStyle, setGlideStyle] = useState({});
   const logoRef = useRef(null);
+  const onDoneRef = useRef(onDone);
+  const onLeaveRef = useRef(onLeave);
+  onDoneRef.current = onDone;
+  onLeaveRef.current = onLeave;
+  const hasOnDone = Boolean(onDone);
 
   useEffect(() => {
-    if (!onDone) return; // no onDone: stay on the splash screen
+    if (!hasOnDone) return; // no onDone: stay on the splash screen
 
     const target = targetSelector ? document.querySelector(targetSelector) : null;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (!target) {
       setFallbackLeave(true);
+      onLeaveRef.current?.();
       const timer = setTimeout(() => setDone(true), 3500);
       return () => clearTimeout(timer);
     }
@@ -54,6 +60,7 @@ export default function HeksaSplash({ onDone, targetSelector = ".ob-logo" }) {
         });
       }
       setLeaving(true);
+      onLeaveRef.current?.();
       hideTimer = setTimeout(() => {
         target.style.opacity = "";
         setDone(true);
@@ -65,11 +72,11 @@ export default function HeksaSplash({ onDone, targetSelector = ".ob-logo" }) {
       clearTimeout(hideTimer);
       target.style.opacity = "";
     };
-  }, [onDone, targetSelector]);
+  }, [hasOnDone, targetSelector]);
 
   useEffect(() => {
-    if (done) onDone?.();
-  }, [done, onDone]);
+    if (done) onDoneRef.current?.();
+  }, [done]);
 
   if (done) return null;
 
