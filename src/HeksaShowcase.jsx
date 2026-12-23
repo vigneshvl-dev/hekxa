@@ -28,7 +28,7 @@ html,body{margin:0;background:#34488d}
 @keyframes sc-flow{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
 .sc h1{font-family:"Kumbh Sans",sans-serif;font-weight:600;color:#0f1a45;margin:8px 0 12px;font-size:clamp(22px,6.6vw,27px);line-height:1.25;letter-spacing:-0.015em}
 .sc p{font-family:"Kumbh Sans",sans-serif;font-weight:400;margin:0 0 28px;color:#0f1a45;font-size:15px;line-height:1.45}
-.sc button{width:100%;flex:none;height:58px;border-radius:18px;border:0;background:#1c3f8f;color:#fff;font-family:inherit;font-size:17px;font-weight:600;cursor:pointer}
+.sc button{width:100%;flex:none;height:58px;border-radius:18px;border:0;background:#000;color:#fff;font-family:inherit;font-size:17px;font-weight:600;cursor:pointer}
 .sc .sc-skip{height:44px;margin-top:6px;background:none;color:#0f1a45}
 .sc-card,.sc h1,.sc p{opacity:0}
 .sc.sc-ready .sc-card{opacity:1;animation:sc-in .8s cubic-bezier(.16,1,.3,1) .2s both}

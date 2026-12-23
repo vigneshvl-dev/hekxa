@@ -2,6 +2,7 @@ import { useState } from "react";
 import HeksaSplash from "./HeksaSplash";
 import HeksaShowcase from "./HeksaShowcase";
 import HeksaOnboarding from "./HeksaOnboarding";
+import HeksaLogin from "./HeksaLogin";
 
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
@@ -16,12 +17,10 @@ export default function App() {
           onNext={() => setStep("onboarding")}
           onSkip={() => setStep("onboarding")}
         />
+      ) : step === "onboarding" ? (
+        <HeksaOnboarding onStart={() => setStep("login")} />
       ) : (
-        <HeksaOnboarding
-          onStart={() => {
-            console.log("Get Started clicked");
-          }}
-        />
+        <HeksaLogin />
       )}
       {showSplash && (
         <HeksaSplash
