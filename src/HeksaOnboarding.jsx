@@ -1,7 +1,7 @@
 const CSS = `
 html,body{margin:0;background:#fff}
-.ob{min-height:100dvh;max-width:440px;margin:0 auto;display:flex;flex-direction:column;background:#fff;color:#111;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-align:center}
-.ob-top{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:16px;padding:calc(env(safe-area-inset-top) + 20px) 0 0;background:linear-gradient(180deg,#152da3,#152fa7 30%,#1533b0)}
+.ob{min-height:100dvh;max-width:440px;margin:0 auto;display:flex;flex-direction:column;background:url("/assets/page-background.png") center/cover no-repeat;color:#111;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-align:center}
+.ob-top{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:16px;padding:calc(env(safe-area-inset-top) + 20px) 0 0}
 .ob-logo{position:relative;width:110px;aspect-ratio:806/240}
 .ob-logo svg{position:absolute;display:block}
 .ob-art{display:block;width:100%;max-height:52dvh;object-fit:cover;object-position:top;margin-top:auto;-webkit-mask-image:linear-gradient(transparent,#000 12%);mask-image:linear-gradient(transparent,#000 12%)}

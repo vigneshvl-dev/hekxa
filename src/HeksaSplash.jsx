@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 const CSS = `
 html,body{margin:0;background:#1c3f8f}
 .hk-splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.hk-bg{position:absolute;inset:0;background:linear-gradient(180deg,#1c3f8f 0%,#234fbd 20%,#2b63ee 43%,#3a72f2 55%,#6b9af5 70%,#a9c3f8 85%,#e0eafd 100%);transition:opacity 1s ease-in-out;pointer-events:none}
+.hk-bg{position:absolute;inset:0;background:url("/assets/page-background.png") center/cover no-repeat;transition:opacity 1s ease-in-out;pointer-events:none}
 .hk-leaving{pointer-events:none}
 .hk-leaving .hk-bg{opacity:0}
 .hk-leave{animation:hk-out .5s ease-in 3s forwards}

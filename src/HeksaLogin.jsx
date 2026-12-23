@@ -3,7 +3,7 @@ import HeksaLogo from "../assets/hekxa-logo.webp";
 const CSS = `
 @import url("https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@400;600;700&display=swap");
 html,body{margin:0;background:#fff}
-.login{width:100%;max-width:430px;min-height:100vh;min-height:100dvh;margin:0 auto;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;font-family:"Kumbh Sans",sans-serif;background:#080d35 url("/assets/couple-workers.png") center top/100% auto no-repeat}
+.login{width:100%;max-width:430px;min-height:100vh;min-height:100dvh;margin:0 auto;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;font-family:"Kumbh Sans",sans-serif;background:url("/assets/page-background.png") center/cover no-repeat}
 .login-spacer{flex:1;display:flex;justify-content:center;align-items:center}
 .login-panel{display:flex;flex-direction:column;align-items:center;gap:14px;padding:12px 24px max(28px,env(safe-area-inset-bottom));border-radius:36px 36px 0 0;background:#fff;color:#111;text-align:center;animation:login-rise .7s cubic-bezier(.2,.8,.2,1) backwards}
 .login-handle{width:44px;height:4px;border-radius:2px;background:#d4d4d4}

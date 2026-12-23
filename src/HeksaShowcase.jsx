@@ -9,7 +9,7 @@ const CSS = `
 @import url("https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@400;500;600;700&display=swap");
 html,body{margin:0;background:#34488d}
 .sc{height:100dvh;max-width:440px;margin:0 auto;box-sizing:border-box;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 20px) 24px calc(env(safe-area-inset-bottom) + 10px);color:#fff;text-align:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  background:linear-gradient(180deg,#34488d 1%,#3c55b2 20%,#4563d4 38%,#5474e0 55%,#7a97e7 70%,#aabdee 85%,#d3ddf6 98%)}
+  background:url("/assets/page-background.png") center/cover no-repeat}
 .sc>*{position:relative;z-index:1}
 .sc-logo{flex:none;width:112px;aspect-ratio:806/240}
 .sc-logo svg{position:absolute;display:block}
