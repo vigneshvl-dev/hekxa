@@ -10,7 +10,7 @@ html,body{margin:0;background:#fff}
 .ob-bottom{position:relative;margin-top:-28px;background:#fff;border-radius:28px 28px 0 0;animation:ob-up .7s cubic-bezier(.16,1,.3,1) .4s both;padding:26px 20px calc(env(safe-area-inset-bottom) + 16px)}
 .ob h1{font-size:28px;line-height:1.35;margin:0 0 24px}
 .ob button{display:block;width:100%;height:52px;margin-top:12px}
-.ob p{font-size:13px;color:#666;line-height:1.5;margin:18px 0 0}
+.ob p{font-size:11px;color:#666;line-height:1.5;margin:18px 0 0}
 .ob a{color:inherit}
 @keyframes ob-up{from{transform:translateY(100%)}}
 @media (prefers-reduced-motion:reduce){.ob-bottom{animation:none}}
