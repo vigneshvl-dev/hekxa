@@ -11,11 +11,8 @@ html,body{margin:0;background:#fff}
 .login-logo-filter{position:absolute;width:0;height:0;overflow:hidden}
 .login-brand{height:1.15em;vertical-align:-.22em;filter:url(#login-logo-colors)}
 .login-panel p{margin:0 0 18px;color:#5c5c5c;font-size:14px;line-height:1.45}
-.login-panel button{width:92%;height:48px;border:0;border-radius:24px;font:600 16px "Kumbh Sans",sans-serif;cursor:pointer;transition:transform .15s}
-.login-panel button:focus-visible{outline:3px solid #14eb14;outline-offset:2px}
-.login-create{background:#000;color:#fff}
-.login-existing{border:1px solid #c9c9c9!important;background:transparent;color:#111}
-.login-panel button:active{transform:scale(.97)}
+.login-panel button{width:92%;height:48px}
+.login-existing{color:#111;font:800 16px "Figtree",system-ui,sans-serif}
 @keyframes login-drift{from{background-position:0% 0%}to{background-position:100% 60%}}
 @keyframes login-rise{from{transform:translateY(100%)}}
 @media(prefers-reduced-motion:reduce){.login,.login-panel{animation:none}.login-panel button{transition:none}}
@@ -40,8 +37,8 @@ export default function HeksaLogin() {
         <div className="login-handle" aria-hidden="true" />
         <h1>Welcome to <img className="login-brand" src={HeksaLogo} alt="hekxa" /></h1>
         <p>Find skilled workers or get hired,<br />all in one place.</p>
-        <button type="button" className="login-create">Create an account</button>
-        <button type="button" className="login-existing">I already have an account</button>
+        <button type="button" className="glass-btn login-create">Create an account</button>
+        <span className="login-existing">I already have an account</span>
       </section>
     </main>
   );

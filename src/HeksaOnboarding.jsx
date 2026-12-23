@@ -9,8 +9,7 @@ html,body{margin:0;background:#fff}
 .ob-title b{display:block;font-size:2em;line-height:1.1;font-weight:700}
 .ob-bottom{position:relative;margin-top:-28px;background:#fff;border-radius:28px 28px 0 0;animation:ob-up .7s cubic-bezier(.16,1,.3,1) .4s both;padding:26px 20px calc(env(safe-area-inset-bottom) + 16px)}
 .ob h1{font-size:28px;line-height:1.35;margin:0 0 24px}
-.ob button{display:block;width:100%;height:52px;margin-top:12px;border:0;border-radius:16px;font-family:inherit;font-size:16px;font-weight:500;cursor:pointer;background:#e9e9eb;color:#111}
-.ob button.ob-main{background:#161616;color:#fff}
+.ob button{display:block;width:100%;height:52px;margin-top:12px}
 .ob p{font-size:13px;color:#666;line-height:1.5;margin:18px 0 0}
 .ob a{color:inherit}
 @keyframes ob-up{from{transform:translateY(100%)}}
@@ -47,7 +46,7 @@ export default function HeksaOnboarding({ onStart }) {
         <img className="ob-art" src="/assets/workers.png" alt="Five workers with their tools." />
       </section>
       <section className="ob-bottom">
-        <button className="ob-main" onClick={onStart}>Get Started</button>
+        <button className="glass-btn ob-main" onClick={onStart}>Get Started</button>
         <p>By continuing you agree to our <a href="/terms">Terms of Service</a><br />and <a href="/privacy">Privacy Policy</a></p>
       </section>
     </main>

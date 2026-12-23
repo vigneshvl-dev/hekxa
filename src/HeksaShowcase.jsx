@@ -28,8 +28,11 @@ html,body{margin:0;background:#34488d}
 @keyframes sc-flow{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
 .sc h1{font-family:"Kumbh Sans",sans-serif;font-weight:600;color:#0f1a45;margin:8px 0 12px;font-size:clamp(22px,6.6vw,27px);line-height:1.25;letter-spacing:-0.015em}
 .sc p{font-family:"Kumbh Sans",sans-serif;font-weight:400;margin:0 0 28px;color:#0f1a45;font-size:15px;line-height:1.45}
-.sc button{width:100%;flex:none;height:58px;border-radius:18px;border:0;background:#000;color:#fff;font-family:inherit;font-size:17px;font-weight:600;cursor:pointer}
-.sc .sc-skip{height:44px;margin-top:6px;background:none;color:#0f1a45}
+.sc button{width:100%;flex:none;height:58px}
+.sc .sc-next{width:min(250px,85vw);max-width:100%;height:50px;align-self:center;font-size:16px}
+.sc .sc-skip{width:auto;height:44px;margin-top:6px;padding:0 16px;border:0;border-radius:0;background:none;color:#0f1a45;font:600 16px "Kumbh Sans",sans-serif;text-shadow:none;box-shadow:none}
+.sc .sc-skip::before,.sc .sc-skip::after{display:none}
+.sc .sc-skip:focus-visible{outline:2px solid #0f1a45;outline-offset:3px}
 .sc-card,.sc h1,.sc p{opacity:0}
 .sc.sc-ready .sc-card{opacity:1;animation:sc-in .8s cubic-bezier(.16,1,.3,1) .2s both}
 .sc.sc-ready .sc-card:nth-child(2){animation-delay:.45s}
@@ -152,7 +155,7 @@ export default function HeksaShowcase({ onNext, onSkip, ready = true }) {
       </div>
       <h1>Your journey to<br />good work starts here</h1>
       <p>Find skilled people or get hired,<br />all in one place.</p>
-      <button onClick={onNext}>Next</button>
+      <button className="glass-btn sc-next" onClick={onNext}>Next</button>
       <button className="sc-skip" onClick={onSkip}>Skip</button>
     </main>
   );
