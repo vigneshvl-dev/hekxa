@@ -144,6 +144,7 @@
     }
 
     .sc[hidden],
+    .ob[hidden],
     .login[hidden] {
       display: none;
     }
@@ -369,6 +370,111 @@
     }
 
     /* Onboarding Page */
+    /* Laborers onboarding page */
+    .ob {
+      min-height: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #152da3;
+      color: #111;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      text-align: center;
+    }
+
+    .ob-top {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 16px;
+      padding: calc(env(safe-area-inset-top) + 20px) 0 0;
+      background: linear-gradient(180deg, #152da3, #1533b0);
+    }
+
+    .ob-logo {
+      display: block;
+      width: 110px;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .ob-art {
+      display: block;
+      width: 100%;
+      max-height: 52%;
+      height: auto;
+      margin-top: auto;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .ob-title {
+      margin: 12px 0 0;
+      align-self: flex-start;
+      padding: 0 32px;
+      text-align: left;
+      color: #fff;
+      font-family: "Kumbh Sans", sans-serif;
+      font-size: clamp(22px, 6.5vw, 30px);
+      font-weight: 600;
+    }
+
+    .ob-title b {
+      display: block;
+      font-size: 2em;
+      line-height: 1.1;
+      font-weight: 700;
+    }
+
+    .ob-bottom {
+      position: relative;
+      margin-top: -28px;
+      background: #fff;
+      border-radius: 28px 28px 0 0;
+      padding: 26px 20px calc(env(safe-area-inset-bottom) + 16px);
+      animation: ob-up .7s cubic-bezier(.16, 1, .3, 1) .4s both;
+    }
+
+    .ob button {
+      display: block;
+      width: 100%;
+      height: 52px;
+      border: 0;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .ob button.ob-main {
+      background: #161616;
+      color: #fff;
+    }
+
+    .ob p {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.5;
+      margin: 18px 0 0;
+    }
+
+    .ob a {
+      color: inherit;
+    }
+
+    @keyframes ob-up {
+      from { transform: translateY(100%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ob-bottom { animation: none; }
+    }
+
     /* Login Welcome Page */
     .login {
       min-height: 100%;
@@ -379,14 +485,7 @@
       flex-direction: column;
       overflow: hidden;
       font-family: "Kumbh Sans", sans-serif;
-      background:
-        radial-gradient(ellipse 55% 16% at 28% 17%, #86b0cf 0%, rgba(134, 176, 207, 0) 100%),
-        radial-gradient(ellipse 60% 14% at 75% 40%, #6d9fca 0%, rgba(109, 159, 202, 0) 100%),
-        radial-gradient(ellipse 65% 22% at 100% 24%, #1745e6 0%, rgba(23, 69, 230, 0) 100%),
-        radial-gradient(ellipse 80% 22% at 0% 36%, #0d7fb8 0%, rgba(13, 127, 184, 0) 100%),
-        linear-gradient(180deg, #1178d6 0%, #2a86c4 30%, #1d5c92 48%, #171436 68%, #171436 100%);
-      background-size: 140% 140%;
-      animation: login-drift 9s ease-in-out infinite alternate;
+      background: #080d35 url("./assets/couple-workers.png") center top / 100% auto no-repeat;
     }
 
     .login-spacer {
@@ -601,6 +700,18 @@
       <button type="button" class="sc-skip" id="sc-skip">Skip</button>
     </main>
 
+    <main class="ob" id="onboarding" hidden>
+      <section class="ob-top">
+        <img class="ob-logo" src="./assets/hekxa-logo.webp" alt="hekxa">
+        <h1 class="ob-title">We salute all<b>Laborers!</b></h1>
+        <img class="ob-art" src="./assets/workers.png" alt="Five workers with their tools">
+      </section>
+      <section class="ob-bottom">
+        <button type="button" class="ob-main" id="get-started">Get Started</button>
+        <p>By continuing you agree to our <a href="/terms">Terms of Service</a><br>and <a href="/privacy">Privacy Policy</a></p>
+      </section>
+    </main>
+
     <main class="login" id="login" hidden>
       <svg class="login-logo-filter" aria-hidden="true" focusable="false">
         <defs>
@@ -625,6 +736,7 @@
     const splash = document.getElementById("splash");
     const showcase = document.getElementById("showcase");
     const showcaseLogo = document.getElementById("sc-logo");
+    const onboarding = document.getElementById("onboarding");
     const login = document.getElementById("login");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let glideTimer, hideTimer;
@@ -635,6 +747,7 @@
       phone.scrollTop = 0;
       phone.style.background = "#1c3f8f";
 
+      onboarding.hidden = true;
       login.hidden = true;
       showcase.hidden = false;
       showcase.classList.remove("sc-ready");
@@ -677,7 +790,7 @@
       }, startDelay);
     }
 
-    function goToLogin() {
+    function goToOnboarding() {
       clearTimeout(glideTimer);
       clearTimeout(hideTimer);
       splash.style.display = "none";
@@ -686,14 +799,22 @@
       showcaseLogo.style.opacity = "";
       phone.scrollTop = 0;
       phone.style.background = "#fff";
+      onboarding.hidden = false;
+    }
+
+    function goToLogin() {
+      onboarding.hidden = true;
       login.hidden = false;
+      phone.scrollTop = 0;
+      phone.style.background = "#fff";
     }
 
     playSplash();
     splash.onclick = playSplash;
     showcaseLogo.onclick = playSplash;
-    document.getElementById("sc-next").onclick = goToLogin;
-    document.getElementById("sc-skip").onclick = goToLogin;
+    document.getElementById("sc-next").onclick = goToOnboarding;
+    document.getElementById("sc-skip").onclick = goToOnboarding;
+    document.getElementById("get-started").onclick = goToLogin;
   </script>
 </body>
 </html>
